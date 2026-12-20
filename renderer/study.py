@@ -132,6 +132,9 @@ def check_samples(path, pairs):
             for i, row in enumerate(rows_for_process):
                 ns, size = int(row["ns"]), int(row["bytes"])
                 require(ns > 0 and int(row["sample"]) == i, f"invalid observation {key} {i}")
+                # Both pinned encoders emit nothing only for an unchanged grid.
+                require((size == 0) == case.startswith("steady-"),
+                        f"unexpected empty or nonempty output {key} {i}")
                 require(size >= 0 and sizes.setdefault((case, engine, i % 2), size) == size,
                         f"unstable output length {key} {i}")
                 times.append(ns)

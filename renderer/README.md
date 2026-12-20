@@ -79,6 +79,8 @@ For each update the driver checks output length against its matching
 transition. The [auditor](study.py) verifies the trace digests from the
 pinned study, sample numbering and counts, stable directional byte lengths,
 process medians, execution order, complete coverage and recorded ratios.
+Both pinned encoders emit zero bytes only for the unchanged grid. The
+auditor checks this for every measured update in the peer comparison.
 A mismatch fails the run. Future encoders can produce different valid
 traces. Review those with replay and pin new digests in a new study.
 

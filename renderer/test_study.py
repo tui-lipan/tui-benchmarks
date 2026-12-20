@@ -1,8 +1,10 @@
 import csv
+import gzip
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import study
 
@@ -38,6 +40,19 @@ class AuditTest(unittest.TestCase):
     def test_ratio_drift(self):
         self.rows[0][-1] = "1.0"
         self.rejected("ratio")
+
+    @patch.dict(study.DIGESTS, clear=True)
+    def test_output_must_match_grid_changes(self):
+        for case, size in (("dense-200-60", 0), ("steady-200-60", 42)):
+            with self.subTest(case=case):
+                with gzip.open(self.directory / "samples.csv.gz", "wt", newline="") as stream:
+                    writer = csv.writer(stream)
+                    writer.writerow(["case", "block", "version", "sample", "ns", "bytes"])
+                    for engine in ("candidate", "termbox2"):
+                        for i in range(study.CASES[case]):
+                            writer.writerow([case, 0, engine, i, 100, size])
+                with self.assertRaisesRegex(ValueError, "unexpected empty or nonempty output"):
+                    study.check_samples(self.directory, {(case, 0): (100, 100)})
 
     def test_paired_ratio_differs_from_ratio_of_medians(self):
         results = [(1000, 4000), (2000, 1000), (3000, 3000)]
