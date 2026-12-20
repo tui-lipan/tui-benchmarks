@@ -31,6 +31,10 @@ Run the following checks and include the outcome in your pull request.
 For protocol changes include fresh full trials in a separately named series.
 
 ```sh
+python3 -m unittest test_records
+python3 emulator/compare.py
+python3 framework/compare.py
+python3 verify_records.py
 python3 -m unittest discover -s renderer
 python3 renderer/study.py reference --fetch
 python3 renderer/study.py run runs/review --smoke

@@ -22,3 +22,41 @@ The generated report shows recalculated medians and ranges with attribution.
 It adds no new measurements to the archived study. For each new contribution
 document authorship, source revision, redistribution terms and any edits.
 Keep external dependencies in their original repositories where practical.
+
+## Emulator records
+
+The unmodified files in [ryzen](emulator/reference/ryzen/) come from the
+[0.2.0 evidence](https://github.com/tui-lipan/lipan-vt/tree/876b28cd1fe7f0cdc162ec852c6fa0561aa15b79/docs/experiments/development-workloads).
+The [epyc](emulator/reference/epyc/) files come from the same
+[release commit's public workflow](https://github.com/tui-lipan/lipan-vt/actions/runs/50554658004).
+The workflow ZIP was verified against its published SHA-256. Only fixed,
+variable and changing-history raw measurements and their environment
+files are reproduced with the [upstream license](emulator/reference/LICENSE).
+The ZIP's two history files moved up one directory.
+
+While GitHub retains artifact 17336926045, an authenticated reader can
+check the archive against the committed files from the repository root.
+
+```sh
+mkdir -p runs
+gh api repos/tui-lipan/lipan-vt/actions/artifacts/17336926045/zip > runs/epyc.zip
+python3 verify_records.py --artifact runs/epyc.zip
+```
+
+Without a ZIP, `python3 verify_records.py` compares the EPYC files to
+[recorded checksums](emulator/reference/epyc.sha256) and compares the
+Ryzen and application files directly to pinned public Git objects.
+The upstream [adapter workspace](https://github.com/tui-lipan/lipan-vt/tree/v0.2.0/benches/standalone-vt)
+is fetched separately. Its dependencies include Alacritty (Apache-2.0),
+Rio (MIT), and the MPL-2.0 Ghostty bindings with a separately licensed
+[vendored source package](https://crates.io/crates/tui-lipan-ghostty-vt-src/0.3.0+libghostty-vt.1.0.2).
+No engine, corpus or adapter code is redistributed here.
+
+## Application records
+
+The [application CSV](framework/reference/applications.csv) and
+[license](framework/reference/LICENSE) are unchanged from the
+[public renderer release](https://github.com/tui-lipan/lipan-render/blob/3ea9d0be1e00f79ede6ebc0bc1d8a75cbbc08c03/docs/results/applications.csv).
+The report recalculates those observations. The audit cannot verify the
+original programs or PTY checks. A reproducible successor needs a new,
+independently licensed harness and public adapters.
