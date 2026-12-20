@@ -7,7 +7,7 @@ inspect the adapter and replay the output before interpreting a timing.
 | --- | --- | --- |
 | [Renderer](renderer/) | How long does it take to paint a prepared grid and flush ANSI changes to a file? | [16 workloads on four configurations](renderer/REPORT.md) |
 | [Emulator](emulator/) | How quickly and accurately can a parser consume a fixed byte stream and update a screen? | [Four engines on two AMD hosts](emulator/REPORT.md) |
-| [Application framework](framework/) | How long does input take to produce the expected visible update through a PTY? | [Eight frameworks, historical audit only](framework/REPORT.md) |
+| [Application framework](framework/) | How long does a key take to update an application surface? | [Runnable hosted row comparison](framework/hosted/) and [historical PTY audit](framework/REPORT.md) |
 
 Each track has its own measurement boundary. We publish no combined score.
 A renderer result cannot predict application responsiveness.
@@ -34,8 +34,8 @@ python3 renderer/study.py run runs/first
 ```
 
 For a new four-engine emulator trial, use the [Linux instructions](emulator/README.md#reproduce).
-The original application adapters are unavailable. Only the historical
-process data and the framework calculations are public.
+For a hosted framework trial, [check the public row driver](framework/hosted/README.md).
+The older eight-framework PTY study supports recalculation only.
 
 Lipan project maintainers supplied the original drivers, adapters and
 historical results. These measurements have a disclosed project affiliation. Independent

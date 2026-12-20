@@ -7,6 +7,7 @@ from pathlib import Path
 
 from emulator import compare as vt
 from framework import compare as apps
+from framework import hosted
 
 
 class EmulatorTests(unittest.TestCase):
@@ -53,3 +54,22 @@ class FrameworkTests(unittest.TestCase):
         self.samples[1]["keys"] = "31"
         with self.assertRaisesRegex(ValueError, "unexpected schedule"):
             apps.audit(self.samples)
+
+
+class HostedTests(unittest.TestCase):
+    def setUp(self):
+        with (hosted.HERE / "hosted/results/rows.tsv").open(newline="") as stream:
+            self.samples = list(csv.DictReader(stream, delimiter="\t"))
+
+    def test_incomplete_process_pair(self):
+        with self.assertRaisesRegex(ValueError, "trial matrix"):
+            hosted.summarize(self.samples[1:])
+
+    def test_repeated_batch_with_one_missing(self):
+        self.samples[-1] = self.samples[0]
+        with self.assertRaisesRegex(ValueError, "duplicate row"):
+            hosted.summarize(self.samples)
+
+    def test_generated_report_matches_raw_batches(self):
+        recorded = (hosted.HERE / "hosted/results/REPORT.md").read_text()
+        self.assertEqual(hosted.summarize(self.samples), recorded)

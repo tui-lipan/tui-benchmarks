@@ -28,6 +28,7 @@ pull request for concrete corrections.
 ## Before submitting
 
 Run the following checks and include the outcome in your pull request.
+For hosted framework changes also [check both locked builds](framework/hosted/README.md).
 For protocol changes include fresh full trials in a separately named series.
 
 ```sh

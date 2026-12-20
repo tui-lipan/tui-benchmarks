@@ -1,4 +1,10 @@
-# Application framework audit
+# Application framework checks
+
+[Verify hosted updates or run a paired trial](hosted/README.md) using the
+same public Rust driver on two tui-lipan revisions. This workload stops at
+hosted frame acknowledgement. It measures no other framework.
+
+## Historical PTY audit
 
 **Historical analysis only.** The [public observations](reference/applications.csv)
 and [original protocol](https://github.com/tui-lipan/lipan-render/blob/v0.1.2/docs/results/METHOD.md#application-protocol)
@@ -13,7 +19,7 @@ that each program occupies each position once across eleven blocks,
 that both modes use the same order and that timing and resource counts
 are valid. This study predates lipan-render 0.1.2.
 
-## Workload
+### Workload
 
 On 20 December 2026 a Linux Ryzen 7 9700X ran a selection list with
 20 items on an 80 × 24 PTY. The ordinary Lipan program rebuilt one

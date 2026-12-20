@@ -52,7 +52,16 @@ Rio (MIT), and the MPL-2.0 Ghostty bindings with a separately licensed
 [vendored source package](https://crates.io/crates/tui-lipan-ghostty-vt-src/0.3.0+libghostty-vt.1.0.2).
 No engine, corpus or adapter code is redistributed here.
 
-## Application records
+## Hosted framework trial
+
+The [runner](framework/hosted.py) fetches public tui-lipan revisions and
+the exact [MPL-2.0 benchmark](https://github.com/tui-lipan/tui-lipan/blob/674186613cca86e2bd50513a03b4bb110688952b/benches/render_rows.rs)
+in temporary storage. The scratch Cargo package keeps that license. The
+[dependency lockfiles](framework/hosted/) were generated offline using
+Cargo 1.96.1 with the two public source archives and registry metadata.
+No driver or framework source is vendored.
+
+## Historical application records
 
 The [application CSV](framework/reference/applications.csv) and
 [license](framework/reference/LICENSE) are unchanged from the
