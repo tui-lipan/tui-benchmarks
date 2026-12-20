@@ -1,0 +1,29 @@
+name: Check benchmark evidence
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  renderer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s renderer
+      - run: python3 renderer/study.py reference --fetch
+      - run: rustup toolchain install 1.96.0 --profile minimal
+      - name: Replay all grids and check sample integrity
+        env:
+          LC_ALL: C.UTF-8
+        run: python3 renderer/study.py run runs/smoke --smoke
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: renderer-smoke
+          path: runs/smoke/
+          if-no-files-found: error
