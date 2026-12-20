@@ -5,7 +5,7 @@ updates a hosted grid using two public tui-lipan revisions. The
 [historical interactive PTY trial](../README.md#historical-pty-audit) has
 different programs and a different timing boundary.
 
-See the [fresh trial](results/REPORT.md), [batch totals](results/rows.tsv)
+See the [original trial](results/REPORT.md), [batch totals](results/rows.tsv)
 and [machine metadata](results/host.json). This Linux trial ran on
 20 December 2026 on logical CPU 5 of a Ryzen 7 9700X. The four compiler
 jobs used CPUs 0–5 before timing. No physical core isolation was enforced.
@@ -18,6 +18,16 @@ all rows live rose from 7.83 to 8.52 µs. Its first pair gave −0.4%, then
 the next three gave +9.1%, +8.9% and +9.3%. The difference warrants
 follow-up across independent builds and process launches. This small
 trial cannot identify a cause. All observations remain in the report.
+
+## Follow-up
+
+In the [combined trial](https://github.com/tui-lipan/tui-lipan/blob/be4e84deac23e6c80923f5baa7b8e6e231576b35/docs/rendering/experiments/qualification.md),
+unchanged ASCII with 50 live rows fell from 7.93 to 6.77 µs against the
+same baseline. The original slowdown varied across runs. Changes to
+style resolution reduced measurable work and all four new pairs favored
+the follow-up. The [raw batches](https://github.com/tui-lipan/tui-lipan/blob/be4e84deac23e6c80923f5baa7b8e6e231576b35/docs/rendering/data/qualification/rows.tsv)
+can be audited with the command below. These are project measurements,
+open to independent replication.
 
 ## Verify or time a new trial
 
@@ -37,23 +47,38 @@ python3 framework/hosted.py --cpu 3 --run runs/hosted
 python3 framework/hosted.py --audit runs/hosted/rows.tsv
 ```
 
+The commands above use the original comparison. To repeat the ASCII
+investigation against the same base, add `--follow-up`. Verification
+checks all three builds once in a shared Cargo target directory, as in CI.
+Timing still compares only two builds and runs the full workload matrix.
+
+```sh
+python3 framework/hosted.py --follow-up --verify
+python3 framework/hosted.py --follow-up --cpu 3 --run runs/hosted-follow-up
+python3 framework/hosted.py --follow-up --audit runs/hosted-follow-up/rows.tsv
+```
+
 The timing command saves `rows.tsv` with 2,448 batch totals, `host.json`
 with build and machine details, and a generated `REPORT.md`. The auditor
-recomputes medians from the batch totals. Save the repository revision
-beside your results. Default CI runs correctness checks only.
+recomputes medians from the batch totals. Keep `host.json` beside `rows.tsv`
+so the auditor can check the selected revisions and driver. The TSV labels
+the second build `candidate` or `follow-up` to distinguish the trials even
+when separated from their metadata. Save the repository revision beside
+your results. Default CI runs correctness checks only.
 
 ## Sources and locks
 
-Both builds use the [public driver](https://github.com/tui-lipan/tui-lipan/blob/674186613cca86e2bd50513a03b4bb110688952b/benches/render_rows.rs)
-from the later commit. The runner checks its SHA-256 and both MPL-2.0
-license files. Each build uses an isolated downstream [manifest](Cargo.toml.in)
+All builds use the [public driver](https://github.com/tui-lipan/tui-lipan/blob/674186613cca86e2bd50513a03b4bb110688952b/benches/render_rows.rs)
+from 67418661. The runner checks its SHA-256 and the MPL-2.0 license
+of each build. Each build uses an isolated downstream [manifest](Cargo.toml.in)
 with the pinned framework path, default features and `terminal`. The two
 Cargo lockfiles differ only in lipan-render's version and registry checksum.
 
 | Framework revision | Renderer | Lock |
 | --- | --- | --- |
 | [afb1f8fc](https://github.com/tui-lipan/tui-lipan/tree/afb1f8fc1fdb7a03f63f3ec49c5fc61382706bcb) | 0.1.1 | [base](afb1f8fc.lock) |
-| [67418661](https://github.com/tui-lipan/tui-lipan/tree/674186613cca86e2bd50513a03b4bb110688952b) | 0.1.2 | [candidate](67418661.lock) |
+| [67418661](https://github.com/tui-lipan/tui-lipan/tree/674186613cca86e2bd50513a03b4bb110688952b) | 0.1.2 | [original candidate](67418661.lock) |
+| [ASCII follow-up](https://github.com/tui-lipan/tui-lipan/tree/be4e84deac23e6c80923f5baa7b8e6e231576b35) | 0.1.2 | [same candidate lock](67418661.lock) |
 
 The [earlier measurements](https://github.com/tui-lipan/tui-lipan/blob/674186613cca86e2bd50513a03b4bb110688952b/docs/rendering/experiments/mixed-width.md)
 built the driver as a workspace benchmark with a local release candidate.

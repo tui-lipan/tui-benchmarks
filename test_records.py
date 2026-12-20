@@ -1,6 +1,7 @@
 """Regression cases for incomplete, incompatible and corrupted observations."""
 
 import csv
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -69,6 +70,26 @@ class HostedTests(unittest.TestCase):
         self.samples[-1] = self.samples[0]
         with self.assertRaisesRegex(ValueError, "duplicate row"):
             hosted.summarize(self.samples)
+
+    def test_follow_up_requires_its_own_batches(self):
+        with self.assertRaisesRegex(ValueError, "trial matrix"):
+            hosted.summarize(self.samples, hosted.FOLLOW_UP)
+        for row in self.samples:
+            if row["build"] == "candidate":
+                row["build"] = "follow-up"
+        with self.assertRaisesRegex(ValueError, "trial matrix"):
+            hosted.summarize(self.samples)
+        report = hosted.summarize(self.samples, hosted.FOLLOW_UP)
+        self.assertIn("ASCII follow-up", report)
+        self.assertIn(f"| afb1f8fc | {hosted.FOLLOW_UP['follow-up'][:8]} |", report)
+
+    def test_audit_rejects_mismatched_host(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            metadata = {"commits": hosted.FOLLOW_UP, "driver_sha256": hosted.DRIVER}
+            (path / "host.json").write_text(json.dumps(metadata))
+            with self.assertRaisesRegex(ValueError, "do not match host"):
+                hosted.audit(path / "rows.tsv", hosted.PINS)
 
     def test_generated_report_matches_raw_batches(self):
         recorded = (hosted.HERE / "hosted/results/REPORT.md").read_text()

@@ -28,7 +28,7 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup toolchain install 1.96.1 --profile minimal
-      - run: python3 framework/hosted.py --verify
+      - run: python3 framework/hosted.py --verify --follow-up
 
   renderer:
     runs-on: ubuntu-latest
