@@ -1,0 +1,23 @@
+name: Reproduce frozen diff comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/1-dec22]
+    paths: [diff/run.sh, .github/workflows/diff.yml]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.96.1 --profile minimal
+      - run: bash diff/run.sh runs/diff
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: diff-observations
+          path: runs/diff/
+          if-no-files-found: error
