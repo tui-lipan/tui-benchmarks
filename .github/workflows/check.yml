@@ -19,6 +19,7 @@ jobs:
       - run: python3 verify_records.py
       - run: python3 emulator/compare.py
       - run: python3 framework/compare.py
+      - run: python3 diff/compare.py | diff -u diff/REPORT.md -
 
   hosted:
     runs-on: ubuntu-latest

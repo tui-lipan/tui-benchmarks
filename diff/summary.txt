@@ -1,0 +1,70 @@
+case  lipan_us  rival_us  rival  ratio  lipan_changes  minimum
+clinic-posixmodule.c.h 652.430 1239.545 imara-histogram 1.900 1396 1396
+clinic-_winapi.c.h 65.075 71.345 imara-histogram 1.096 693 693
+clinic-_opcode.c.h 12.805 13.735 imara-histogram 1.073 635 635
+clinic-_collectionsmodule.c.h 8.185 11.570 imara-histogram 1.414 560 560
+clinic-_testclinic.c.h 140.915 186.460 imara-histogram 1.323 390 390
+generated-configure 7512.470 3548.160 imara-histogram 0.472 4760 4684
+generated-unicodedata_db.h 2173.650 566.045 imara-histogram 0.260 2988 2470
+generated-topics.py 935.820 1125.930 imara-myers 1.203 2563 2563
+generated-pycore_unicodeobject_generated.h 94.300 119.505 imara-myers 1.267 2327 2327
+generated-unicodetype_db.h 199.465 433.015 imara-histogram 2.171 1955 1955
+repeated-test_patma.py 46.425 174.165 imara-histogram 3.752 313 313
+repeated-test_copy.py 23.440 30.205 imara-histogram 1.289 80 80
+repeated-test_getpath.py 5.655 35.295 imara-histogram 6.241 15 15
+repeated-test_asyncgen.py 39.365 85.465 git-histogram 2.171 367 367
+repeated-test_syntax.py 108.800 124.875 imara-histogram 1.148 357 357
+objects-dictobject.c 550.320 914.205 git-patience 1.661 4137 4131
+objects-typeobject.c 671.295 1334.900 imara-histogram 1.989 2043 2043
+objects-listobject.c 218.100 339.410 imara-histogram 1.556 1698 1698
+objects-unicodeobject.c 945.255 1178.945 git-patience 1.247 1387 1387
+objects-frameobject.c 49.585 99.220 imara-histogram 2.001 1171 1171
+eof-_decimal.vcxproj.filters 4.235 7.520 imara-myers 1.776 68 68
+eof-msi.props 7.795 7.440 imara-histogram 0.954 38 38
+eof-peg_api.c 1.240 1.310 imara-histogram 1.056 16 16
+eof-build.bat 3.010 6.450 imara-histogram 2.143 13 13
+eof-ReadMe.rtf 2.685 3.030 imara-histogram 1.128 12 12
+library-setopt.c 215.780 331.795 imara-histogram 1.538 3814 3724
+library-libssh2.c 128.125 275.415 imara-histogram 2.150 1653 1653
+library-cookie.c 44.970 101.635 imara-histogram 2.260 1397 1397
+library-multi.c 207.165 318.060 imara-histogram 1.535 1416 1416
+library-gtls.c 57.685 100.760 imara-histogram 1.747 518 518
+crlf-README.md 6.225 7.075 imara-histogram 1.137 42 42
+crlf-test31 1.455 5.595 imara-histogram 3.845 4 4
+crlf-test1700 0.380 2.560 similar 6.737 1 1
+crlf-test1387 1.530 2.720 imara-histogram 1.778 7 7
+crlf-test1388 1.620 2.720 imara-histogram 1.679 7 7
+small-curl_sha512_256.c 4.460 24.080 imara-histogram 5.399 2 2
+small-file.c 2.520 17.610 imara-histogram 6.988 2 2
+small-krb5_sspi.c 2.265 13.660 imara-histogram 6.031 2 2
+small-curl_rtmp.c 1.825 11.015 imara-histogram 6.036 2 2
+small-headers.c 2.005 12.390 imara-histogram 6.180 2 2
+tiny-libcurl.md 0.175 0.845 imara-histogram 4.829 2 2
+tiny-curl_version.md 0.260 1.440 imara-histogram 5.538 2 2
+tiny-tls13-ciphers.md 0.335 1.085 imara-histogram 3.239 2 2
+tiny-curl_url_cleanup.md 0.290 1.700 imara-histogram 5.862 2 2
+tiny-curl_free.md 0.230 1.605 imara-histogram 6.978 2 2
+
+group  wins  ties  losses  median_ratio  shortest
+clinic 5 0 0 1.32 5
+all 42 0 3 1.78 41
+generated 3 0 2 1.20 3
+repeated 5 0 0 2.17 5
+objects 5 0 0 1.66 4
+eof 4 0 1 1.13 5
+library 5 0 0 1.75 4
+crlf 5 0 0 1.78 5
+small 5 0 0 6.04 5
+tiny 5 0 0 5.54 5
+Ratio quartiles: [1.2672852598091195, 1.777777777777778, 3.845360824742268]
+
+engine  sum_us
+lipan-diff 15151.620
+similar 63487.885
+imara-histogram 16341.100
+imara-myers 23134.755
+git-myers 26163.890
+git-minimal 38369.525
+git-histogram 24868.970
+git-patience 18587.580
+best-alternative-per-file 12891.510

@@ -1,9 +1,6 @@
 name: Reproduce frozen diff comparison
 on:
   workflow_dispatch:
-  push:
-    branches: [work/1-dec22]
-    paths: [diff/run.sh, .github/workflows/diff.yml]
 permissions:
   contents: read
 jobs:

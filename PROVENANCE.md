@@ -69,3 +69,14 @@ The [application CSV](framework/reference/applications.csv) and
 The report recalculates those observations. The audit cannot verify the
 original programs or PTY checks. A reproducible successor needs a new,
 independently licensed harness and public adapters.
+
+## Full-file diff replication
+
+[Original process medians](diff/ryzen.csv) are unchanged from
+[lipan-diff d511f95](https://github.com/tui-lipan/lipan-diff/blob/d511f95d92c87e04fed8a3f4866c800902b9175b/docs/performance/data/2026-12-21-unseen.csv)
+under its [MIT license](diff/LICENSE-MIT). The comparison checks the original
+SHA-256 and validates both archives against the frozen rotation. The
+[EPYC records](diff/process.csv) and summary came from [run 51031816176](https://github.com/tui-lipan/tui-benchmarks/actions/runs/51031816176).
+The driver fetches CPython (PSF), curl (curl license), Git (GPL-2.0) and
+lipan-diff (MIT OR Apache-2.0) in temporary storage. Git's xdiff runs in
+a separate executable. No input blobs or adapter code are redistributed.

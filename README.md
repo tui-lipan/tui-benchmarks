@@ -8,6 +8,7 @@ inspect the adapter and replay the output before interpreting a timing.
 | [Renderer](renderer/) | How long does it take to paint a prepared grid and flush ANSI changes to a file? | [16 workloads on four configurations](renderer/REPORT.md) |
 | [Emulator](emulator/) | How quickly and accurately can a parser consume a fixed byte stream and update a screen? | [Four engines on two AMD hosts](emulator/REPORT.md) |
 | [Application framework](framework/) | How long does a key take to update an application surface? | [Runnable hosted row comparison](framework/hosted/) and [historical PTY audit](framework/REPORT.md) |
+| [Full-file diff](diff/) | Do rankings on 45 CPython and curl revisions reproduce across hosts? | [Ryzen and EPYC results](diff/REPORT.md) |
 
 Each track has its own measurement boundary. We publish no combined score.
 A renderer result cannot predict application responsiveness.
@@ -15,12 +16,13 @@ A renderer result cannot predict application responsiveness.
 ## Try it
 
 With Python 3.10+ and a checkout, verify the archived measurements and
-recompute all three reports offline.
+recompute the reports offline.
 
 ```sh
 python3 renderer/study.py reference
 python3 emulator/compare.py
 python3 framework/compare.py
+python3 diff/compare.py
 python3 -m unittest test_records
 python3 -m unittest discover -s renderer
 ```
